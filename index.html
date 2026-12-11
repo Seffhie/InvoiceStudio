@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Invoice Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg">
+</head>
+
+<body>
+
+    <header>
+        <h1>Invoice Studio</h1>
+        <span id="connection">Offline Ready</span>
+    </header>
+
+    <main>
+
+        <section class="panel">
+            <h2>Business Information</h2>
+
+            <label>Business Logo</label>
+            <input type="file" id="logo" accept="image/*">
+
+            <label>Business Name</label>
+            <input id="business" placeholder="Your business name">
+
+            <label>Business Address</label>
+            <textarea id="address"></textarea>
+
+            <label>Contact Information</label>
+            <input id="contact">
+
+            <label>Payment Details</label>
+            <textarea id="payment" placeholder="GCash, Maya or Bank Transfer"></textarea>
+
+            <div class="grid">
+                <div>
+                    <label>Background Color</label>
+                    <input type="color" id="background" value="#f4ecdc">
+                </div>
+
+                <div>
+                    <label>Table Color</label>
+                    <input type="color" id="accent" value="#91a779">
+                </div>
+
+                <div>
+                    <label>Row Color</label>
+                    <input type="color" id="rowColor" value="#f2d2de">
+                </div>
+            </div>
+
+            <button onclick="saveSettings()">Save Business Settings</button>
+        </section>
+
+        <section class="panel">
+            <h2>Invoice Information</h2>
+
+            <label>Document Type</label>
+            <select id="type">
+                <option>INVOICE</option>
+                <option>PAYMENT RECEIPT</option>
+            </select>
+
+            <label>Invoice Number</label>
+            <input id="invoiceNumber" readonly>
+
+            <label>Customer Name</label>
+            <input id="customer">
+
+            <label>Order ID</label>
+            <input id="orderId">
+
+            <div class="grid">
+                <div>
+                    <label>Invoice Date</label>
+                    <input type="date" id="date">
+                </div>
+
+                <div>
+                    <label>Due Date</label>
+                    <input type="date" id="dueDate">
+                </div>
+            </div>
+
+            <label>Payment Terms</label>
+            <input id="terms" value="Due on Receipt">
+
+            <h2>Order Items</h2>
+
+            <div id="items"></div>
+
+            <button class="secondary" onclick="addItem()">
+                + Add Item
+            </button>
+
+            <label>Additional Discount (PHP)</label>
+            <input type="number" id="discount" min="0" value="0">
+
+            <label>Amount Paid (PHP)</label>
+            <input type="number" id="paid" min="0" value="0">
+
+            <div class="summary">
+                <p>Subtotal <strong id="subtotal">₱0.00</strong></p>
+                <p>Discount <strong id="discountTotal">₱0.00</strong></p>
+                <p>Total <strong id="total">₱0.00</strong></p>
+                <p>Balance Due <strong id="balance">₱0.00</strong></p>
+                <p>Status <strong id="status">Unpaid</strong></p>
+            </div>
+
+            <label>Customer Message</label>
+            <textarea
+                id="notes">Thank you for shopping with us! Please double-check your order details and invoice.</textarea>
+
+            <button onclick="saveInvoice()">Save Invoice</button>
+
+            <button class="secondary" onclick="newInvoice()">
+                New Invoice
+            </button>
+
+        </section>
+
+        <section class="panel preview-panel">
+            <h2>Live Preview</h2>
+
+            <canvas id="invoiceCanvas"></canvas>
+
+            <button onclick="downloadPNG()">Download PNG</button>
+
+            <button class="secondary" onclick="sharePNG()">
+                Share Invoice
+            </button>
+        </section>
+
+        <section class="panel">
+            <h2>Invoice History</h2>
+            <div id="history"></div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

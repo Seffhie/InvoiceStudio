@@ -1,0 +1,21 @@
+
+{
+    "id": "./",
+    "name": "Invoice Studio",
+    "short_name": "Invoice",
+    "description": "Offline Invoice and Receipt Generator",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f2f4f8",
+    "theme_color": "#2563eb",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}
